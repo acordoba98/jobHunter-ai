@@ -37,3 +37,12 @@ export interface GeneratedDocument {
   job: Job;
   date: Date;
 }
+
+export interface ClaudeMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface ClaudeResponse {
+  content: { type: string; text: string }[];
+}
