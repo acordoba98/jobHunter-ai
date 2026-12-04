@@ -17,11 +17,11 @@
     <mat-spinner></mat-spinner>
   } @else if (error() != null) {
     {{ error() }}
-  } @else {
+  } @else if (cv() != '') {
+    <button matButton (click)="copyCV()">Copiar CV</button>
     @if (copied()) {
       <p>CV copiado</p>
     }
-    <button matButton (click)="copyCV()">Copiar CV</button>
     <div class="cv-text">{{ cv() }}</div>
   }
 </mat-dialog-content>
