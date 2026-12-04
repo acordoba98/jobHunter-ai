@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { JobsService } from '../../core/services/jobs.service';
 import { Job, Platform } from '../../core/models/job.model';
 import { MatInputModule } from '@angular/material/input';
@@ -7,6 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { JobCard } from './job-card/job-card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { JobDialog } from './job-dialog/job-dialog';
 
 @Component({
   selector: 'app-search',
@@ -15,6 +17,7 @@ import { JobCard } from './job-card/job-card';
     MatProgressSpinnerModule,
     MatFormFieldModule,
     MatButtonModule,
+    MatDialogModule,
     FormsModule,
     JobCard,
   ],
@@ -25,6 +28,7 @@ export class Search implements OnInit {
   ngOnInit(): void {
     this.search();
   }
+  readonly dialog = inject(MatDialog);
   private jobsService = inject(JobsService);
   loading = this.jobsService.loading;
   filteredJobs = this.jobsService.filteredJobs;
@@ -59,6 +63,16 @@ export class Search implements OnInit {
   }
 
   onJobSelected(job: Job) {
-    console.log('Oferta seleccionada:', job);
+    this.openDialog(job);
+  }
+
+  openDialog(job: Job) {
+    const dialogRef = this.dialog.open(JobDialog, {
+      data: job,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log(`Dialog result: ${result}`);
+    });
   }
 }

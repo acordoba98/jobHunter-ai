@@ -13,6 +13,18 @@ export interface Job {
   url: string;
 }
 
+export const EMPTY_PROFILE: UserProfile = {
+  name: '',
+  title: '',
+  email: '',
+  phone: '',
+  location: '',
+  experience: '',
+  skills: '',
+  education: '',
+  languages: '',
+};
+
 export interface UserProfile {
   name: string;
   title: string;
