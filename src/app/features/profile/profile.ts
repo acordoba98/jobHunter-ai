@@ -3,6 +3,8 @@ import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { ProfileService } from '../../core/services/profile.service';
+import { UserProfile } from '../../core/models/job.model';
 
 @Component({
   selector: 'app-profile',
@@ -12,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class Profile {
   private fb = inject(FormBuilder);
+  private profileService = inject(ProfileService);
   form = this.fb.group({
     name: ['', Validators.required],
     title: ['', Validators.required],
@@ -26,14 +29,13 @@ export class Profile {
   saved = signal(false);
 
   constructor() {
-    const profile = localStorage.getItem('jh-profile');
-    if (profile != null) {
-      this.form.patchValue(JSON.parse(profile));
-    }
+    const profile = this.profileService.profile();
+    this.form.patchValue(profile);
   }
 
   save() {
     if (this.form.valid) {
+      this.profileService.profile.set(this.form.value as UserProfile);
       localStorage.setItem('jh-profile', JSON.stringify(this.form.value));
       this.saved.set(true);
       setTimeout(() => {

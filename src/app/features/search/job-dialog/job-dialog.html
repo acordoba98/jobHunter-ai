@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{ job.title }}</h2>
+<mat-dialog-content class="mat-typography">
+  <h3>{{ job.company }} - {{ job.location }}</h3>
+  <p>
+    {{ job.salary }}
+  </p>
+  <p>
+    {{ job.platform }}
+  </p>
+  <p>{{ job.match }}% de compatibilidad</p>
+  <mat-chip-set aria-label="Tags">
+    @for (tag of job.tags; track tag) {
+      <mat-chip>{{ tag }}</mat-chip>
+    }
+  </mat-chip-set>
+  @if (isGenerating()) {
+    <mat-spinner></mat-spinner>
+  } @else if (error() != null) {
+    {{ error() }}
+  } @else {
+    @if (copied()) {
+      <p>CV copiado</p>
+    }
+    <button matButton (click)="copyCV()">Copiar CV</button>
+    <div class="cv-text">{{ cv() }}</div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>Cancel</button>
+  <button
+    matButton="outlined"
+    [disabled]="isGenerating() || !profileCreated()"
+    (click)="generateCV()"
+  >
+    Generar CV
+  </button>
+  @if (!profileCreated()) {
+    <button matButton="outlined" [mat-dialog-close]="true" routerLink="/profile">
+      Completa tu perfil
+    </button>
+  }
+  <button matButton="filled" [mat-dialog-close]="true" cdkFocusInitial>Aplicar</button>
+</mat-dialog-actions>
