@@ -10,19 +10,6 @@
     <mat-error>Campo obligatorio</mat-error>
   </mat-form-field>
   <mat-form-field>
-    <mat-label>Experiencia</mat-label>
-    <textarea matInput formControlName="experience"></textarea>
-    <mat-error>Campo obligatorio</mat-error>
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Habilidades</mat-label>
-    <textarea matInput formControlName="skills"></textarea>
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Formación</mat-label>
-    <textarea matInput formControlName="education"></textarea>
-  </mat-form-field>
-  <mat-form-field>
     <mat-label>Email</mat-label>
     <input matInput formControlName="email" />
     @if (form.get('email')?.hasError('email')) {
@@ -40,8 +27,8 @@
     <input matInput formControlName="location" />
   </mat-form-field>
   <mat-form-field>
-    <mat-label>Idiomas</mat-label>
-    <input matInput formControlName="languages" />
+    <mat-label>Pega aquí el texto de tu CV completo</mat-label>
+    <textarea matInput cdkTextareaAutosize matTextareaAutosize formControlName="baseCV"></textarea>
   </mat-form-field>
   <button [disabled]="form.invalid" matButton="filled" type="submit">Guardar</button>
   @if (saved()) {

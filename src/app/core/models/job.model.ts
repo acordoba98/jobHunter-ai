@@ -19,10 +19,7 @@ export const EMPTY_PROFILE: UserProfile = {
   email: '',
   phone: '',
   location: '',
-  experience: '',
-  skills: '',
-  education: '',
-  languages: '',
+  baseCV: '',
 };
 
 export interface UserProfile {
@@ -31,10 +28,7 @@ export interface UserProfile {
   email: string;
   phone: string;
   location: string;
-  experience: string;
-  skills: string;
-  education: string;
-  languages: string;
+  baseCV: string;
 }
 
 export interface ChatMessage {

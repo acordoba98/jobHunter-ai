@@ -17,9 +17,12 @@ export class AiService {
   generateCV(profile: UserProfile, job: Job): Observable<string | null> {
     const system =
       'Eres un experto en selección de personal del sector tecnológico en España. ' +
-      'Redactas CVs claros, honestos y adaptados a cada oferta. ' +
-      'Nunca inventas experiencia, empresas, fechas, estudios ni tecnologías que no aparezcan en el perfil. ' +
-      'Respondes solo con el documento, en español y en texto plano.';
+      'Adaptas CVs a ofertas concretas. ' +
+      'La única fuente de información es el CV base del candidato: no inventes ni añadas experiencia, empresas, fechas, estudios, cifras ni tecnologías que no aparezcan en él. ' +
+      'Puedes elegir, reordenar y reformular lo que ya está para destacar lo más relevante para la oferta, y omitir lo que no aporte. ' +
+      'Mantén exactamente los datos de contacto, las empresas y las fechas. ' +
+      'El resultado debe caber en 2 páginas (unas 600 palabras como máximo). ' +
+      'Respondes solo con el CV, en español, en texto plano, sin Markdown (sin asteriscos ni almohadillas).';
 
     const prompt =
       `Adapta el CV de este candidato a la oferta, destacando lo más relevante para ella.\n\n` +
@@ -33,8 +36,9 @@ export class AiService {
     const system =
       'Eres un experto en selección de personal del sector tecnológico en España. ' +
       'Escribes cartas de presentación personales, directas y sin frases hechas. ' +
-      'Nunca inventas experiencia ni tecnologías que no aparezcan en el perfil. ' +
-      'Respondes solo con la carta, en español y en texto plano.';
+      'La única fuente de información sobre el candidato es su CV base: no inventes experiencia, logros ni tecnologías que no aparezcan en él. ' +
+      'Conecta lo más relevante de su trayectoria con la oferta concreta. ' +
+      'Respondes solo con la carta, en español, en texto plano, sin Markdown.';
 
     const prompt =
       `Escribe una carta de presentación de máximo 3 párrafos para esta oferta.\n\n` +
@@ -63,11 +67,12 @@ export class AiService {
     return [
       `Nombre: ${p.name}`,
       `Título: ${p.title}`,
+      `Email: ${p.email}`,
+      `Teléfono: ${p.phone}`,
       `Localidad: ${p.location}`,
-      `Experiencia: ${p.experience}`,
-      `Habilidades: ${p.skills}`,
-      `Formación: ${p.education}`,
-      `Idiomas: ${p.languages}`,
+      '',
+      'CV BASE DEL CANDIDATO:',
+      p.baseCV,
     ].join('\n');
   }
 
