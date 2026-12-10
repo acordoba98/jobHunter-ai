@@ -8,7 +8,7 @@ export class ProfileService {
   profile = signal<UserProfile>(this.loadProfile());
   profileCreated = computed(() => {
     const p = this.profile();
-    return !!p.name.trim() && !!p.title.trim() && !!p.experience.trim() && !!p.email.trim();
+    return !!p.name.trim() && !!p.title.trim() && !!p.baseCV.trim() && !!p.email.trim();
   });
   private loadProfile(): UserProfile {
     const saved = localStorage.getItem('jh-profile');

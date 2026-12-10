@@ -5,10 +5,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ProfileService } from '../../core/services/profile.service';
 import { UserProfile } from '../../core/models/job.model';
+import { TextFieldModule } from '@angular/cdk/text-field';
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    TextFieldModule,
+  ],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })
@@ -18,13 +25,10 @@ export class Profile {
   form = this.fb.group({
     name: ['', Validators.required],
     title: ['', Validators.required],
-    experience: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: [''],
     location: [''],
-    skills: [''],
-    education: [''],
-    languages: [''],
+    baseCV: ['', Validators.required],
   });
   saved = signal(false);
 
