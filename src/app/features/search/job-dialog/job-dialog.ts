@@ -7,6 +7,7 @@ import { ProfileService } from '../../../core/services/profile.service';
 import { Job } from '../../../core/models/job.model';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-job-dialog',
@@ -17,17 +18,32 @@ import { RouterLink } from '@angular/router';
 export class JobDialog {
   job = inject<Job>(MAT_DIALOG_DATA);
   cv = signal('');
+  coverLetter = signal('');
   copied = signal(false);
   private aiService = inject(AiService);
   private profileService = inject(ProfileService);
-  isGenerating = this.aiService.isGenerating;
+  generating = signal<'cv' | 'letter' | null>(null);
+  error = signal<string | null>(null);
   profileCreated = this.profileService.profileCreated;
-  error = this.aiService.error;
 
   generateCV() {
-    this.aiService.generateCV(this.profileService.profile(), this.job).subscribe((text) => {
-      this.cv.set(text ?? '');
-    });
+    this.generating.set('cv');
+    this.error.set(null);
+    this.aiService
+      .generateCV(this.profileService.profile(), this.job)
+      .pipe(finalize(() => this.generating.set(null)))
+      .subscribe({
+        next: (text) => this.cv.set(text),
+        error: () => this.error.set('No se pudo generar el documento. Inténtalo de nuevo.'),
+      });
+  }
+
+  generateCoverLetter() {
+    this.aiService
+      .generateCoverLetter(this.profileService.profile(), this.job)
+      .subscribe((text) => {
+        this.coverLetter.set(text ?? '');
+      });
   }
 
   copyCV() {
