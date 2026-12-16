@@ -13,27 +13,49 @@
       <mat-chip>{{ tag }}</mat-chip>
     }
   </mat-chip-set>
-  @if (isGenerating()) {
-    <mat-spinner></mat-spinner>
-  } @else if (error() != null) {
-    {{ error() }}
-  } @else if (cv() != '') {
-    <button matButton (click)="copyCV()">Copiar CV</button>
-    @if (copied()) {
-      <p>CV copiado</p>
-    }
-    <div class="cv-text">{{ cv() }}</div>
-  }
+  <mat-tab-group>
+    <mat-tab label="Carta">
+      <button
+        matButton="outlined"
+        [disabled]="generating() || !profileCreated()"
+        (click)="generateCoverLetter()"
+      >
+        Generar Carta
+      </button>
+      @if (generating() === 'letter') {
+        <mat-spinner></mat-spinner>
+      }
+      @if (coverLetter()) {
+        <button matButton (click)="copy(coverLetter())">Copiar</button>
+        @if (copied()) {
+          <p>Copiado!</p>
+        }
+        <div class="cv-text">{{ coverLetter() }}</div>
+      }
+    </mat-tab>
+    <mat-tab label="CV">
+      <button
+        matButton="outlined"
+        [disabled]="generating() || !profileCreated()"
+        (click)="generateCV()"
+      >
+        Generar CV
+      </button>
+      @if (generating() === 'cv') {
+        <mat-spinner></mat-spinner>
+      }
+      @if (cv()) {
+        <button matButton (click)="copy(cv())">Copiar</button>
+        @if (copied()) {
+          <p>Copiado!</p>
+        }
+        <div class="cv-text">{{ cv() }}</div>
+      }
+    </mat-tab>
+  </mat-tab-group>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button matButton mat-dialog-close>Cancel</button>
-  <button
-    matButton="outlined"
-    [disabled]="isGenerating() || !profileCreated()"
-    (click)="generateCV()"
-  >
-    Generar CV
-  </button>
+  <button matButton mat-dialog-close>Cancelar</button>
   @if (!profileCreated()) {
     <button matButton="outlined" [mat-dialog-close]="true" routerLink="/profile">
       Completa tu perfil

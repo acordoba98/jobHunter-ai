@@ -6,12 +6,18 @@ import { AiService } from '../../../core/services/ai.service';
 import { ProfileService } from '../../../core/services/profile.service';
 import { Job } from '../../../core/models/job.model';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @Component({
   selector: 'app-job-dialog',
-  imports: [MatDialogModule, MatButtonModule, MatChipsModule, MatProgressSpinnerModule, RouterLink],
+  imports: [
+    MatDialogModule,
+    MatButtonModule,
+    MatChipsModule,
+    MatProgressSpinnerModule,
+    MatTabsModule,
+  ],
   templateUrl: './job-dialog.html',
   styleUrl: './job-dialog.scss',
 })
@@ -39,18 +45,26 @@ export class JobDialog {
   }
 
   generateCoverLetter() {
+    this.generating.set('letter');
+    this.error.set(null);
     this.aiService
       .generateCoverLetter(this.profileService.profile(), this.job)
-      .subscribe((text) => {
-        this.coverLetter.set(text ?? '');
+      .pipe(finalize(() => this.generating.set(null)))
+      .subscribe({
+        next: (text) => this.coverLetter.set(text),
+        error: () => this.error.set('No se pudo generar la carta. Inténtalo de nuevo.'),
       });
   }
 
-  copyCV() {
-    navigator.clipboard.writeText(this.cv());
-    this.copied.set(true);
-    setTimeout(() => {
-      this.copied.set(false);
-    }, 2000);
+  async copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      this.copied.set(true);
+      setTimeout(() => {
+        this.copied.set(false);
+      }, 2000);
+    } catch {
+      this.error.set('No se pudo copiar. Inténtalo de nuevo.');
+    }
   }
 }
