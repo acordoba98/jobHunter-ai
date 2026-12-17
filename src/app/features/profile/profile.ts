@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ProfileService } from '../../core/services/profile.service';
-import { UserProfile } from '../../core/models/job.model';
 import { TextFieldModule } from '@angular/cdk/text-field';
 
 @Component({
@@ -22,7 +21,7 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 export class Profile {
   private fb = inject(FormBuilder);
   private profileService = inject(ProfileService);
-  form = this.fb.group({
+  form = this.fb.nonNullable.group({
     name: ['', Validators.required],
     title: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
@@ -39,8 +38,7 @@ export class Profile {
 
   save() {
     if (this.form.valid) {
-      this.profileService.profile.set(this.form.value as UserProfile);
-      localStorage.setItem('jh-profile', JSON.stringify(this.form.value));
+      this.profileService.save(this.form.getRawValue());
       this.saved.set(true);
       setTimeout(() => {
         this.saved.set(false);

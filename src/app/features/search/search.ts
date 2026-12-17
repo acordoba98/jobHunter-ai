@@ -25,41 +25,28 @@ import { JobDialog } from './job-dialog/job-dialog';
   styleUrl: './search.scss',
 })
 export class Search implements OnInit {
-  ngOnInit(): void {
-    this.search();
-  }
   readonly dialog = inject(MatDialog);
-  private jobsService = inject(JobsService);
+  protected jobsService = inject(JobsService);
   loading = this.jobsService.loading;
   filteredJobs = this.jobsService.filteredJobs;
   hasResults = this.jobsService.hasResults;
-  totalResults = this.jobsService.totalResults;
   selectedPlatforms = this.jobsService.selectedPlatforms;
-  query = this.jobsService.query;
   searchQuery = '';
-  platforms = [
-    { id: 'linkedin' as Platform, name: 'LinkedIn' },
-    { id: 'infojobs' as Platform, name: 'InfoJobs' },
-    { id: 'indeed' as Platform, name: 'Indeed' },
-    { id: 'tecnoempleo' as Platform, name: 'Tecnoempleo' },
-    { id: 'glassdoor' as Platform, name: 'Glassdoor' },
+  platforms: { id: Platform; name: string }[] = [
+    { id: 'linkedin', name: 'LinkedIn' },
+    { id: 'infojobs', name: 'InfoJobs' },
+    { id: 'indeed', name: 'Indeed' },
+    { id: 'tecnoempleo', name: 'Tecnoempleo' },
+    { id: 'glassdoor', name: 'Glassdoor' },
   ];
 
-  search() {
+  ngOnInit(): void {
     this.jobsService.search();
   }
 
-  setQuery(q: string) {
-    this.jobsService.setQuery(q);
-  }
-
-  togglePlatform(id: Platform) {
-    this.jobsService.togglePlatform(id);
-  }
-
   onSearch() {
-    this.setQuery(this.searchQuery);
-    this.search();
+    this.jobsService.setQuery(this.searchQuery);
+    this.jobsService.search();
   }
 
   onJobSelected(job: Job) {
