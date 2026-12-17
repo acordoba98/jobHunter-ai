@@ -10,7 +10,7 @@
   @for (platform of platforms; track platform.id) {
     <button
       matButton="elevated"
-      (click)="togglePlatform(platform.id)"
+      (click)="jobsService.togglePlatform(platform.id)"
       [class.active]="selectedPlatforms().includes(platform.id)"
     >
       {{ platform.name }}
@@ -27,7 +27,7 @@
     }
   } @else {
     <div>
-      <label>No hay resultados</label>
+      <p>No hay resultados</p>
     </div>
   }
 </div>
