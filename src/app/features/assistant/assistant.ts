@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-assistant',
   imports: [],
   templateUrl: './assistant.html',
-  styleUrl: './assistant.sass',
+  styleUrl: './assistant.scss',
 })
-export class Assistant {
-
-}
+export class Assistant {}
