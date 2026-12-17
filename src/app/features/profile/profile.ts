@@ -22,7 +22,7 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 export class Profile {
   private fb = inject(FormBuilder);
   private profileService = inject(ProfileService);
-  form = this.fb.group({
+  form = this.fb.nonNullable.group({
     name: ['', Validators.required],
     title: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
@@ -39,7 +39,7 @@ export class Profile {
 
   save() {
     if (this.form.valid) {
-      this.profileService.save(this.form.value as UserProfile);
+      this.profileService.save(this.form.getRawValue());
       this.saved.set(true);
       setTimeout(() => {
         this.saved.set(false);
