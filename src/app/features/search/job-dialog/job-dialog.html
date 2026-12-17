@@ -13,6 +13,9 @@
       <mat-chip>{{ tag }}</mat-chip>
     }
   </mat-chip-set>
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
   <mat-tab-group>
     <mat-tab label="Carta">
       <button
@@ -28,7 +31,7 @@
       @if (coverLetter()) {
         <button matButton (click)="copy(coverLetter())">Copiar</button>
         @if (copied()) {
-          <p>Copiado!</p>
+          <p>¡Copiado!</p>
         }
         <div class="cv-text">{{ coverLetter() }}</div>
       }
@@ -47,7 +50,7 @@
       @if (cv()) {
         <button matButton (click)="copy(cv())">Copiar</button>
         @if (copied()) {
-          <p>Copiado!</p>
+          <p>¡Copiado!</p>
         }
         <div class="cv-text">{{ cv() }}</div>
       }

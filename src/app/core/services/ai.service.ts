@@ -43,9 +43,9 @@ export class AiService {
   }
 
   private callApi(messages: ClaudeMessage[], system?: string): Observable<string> {
-    return defer(() => {
-      return this.http.post<ClaudeResponse>(this.API_URL, { messages, system });
-    }).pipe(map((res) => res.content[0]?.text ?? ''));
+    return this.http
+      .post<ClaudeResponse>(this.API_URL, { messages, system })
+      .pipe(map((res) => res.content[0]?.text ?? ''));
   }
 
   private profileToText(p: UserProfile): string {
