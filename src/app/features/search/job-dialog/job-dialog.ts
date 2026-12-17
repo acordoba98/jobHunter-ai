@@ -8,6 +8,7 @@ import { Job } from '../../../core/models/job.model';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { finalize } from 'rxjs';
 import { MatTabsModule } from '@angular/material/tabs';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-job-dialog',
@@ -17,6 +18,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatChipsModule,
     MatProgressSpinnerModule,
     MatTabsModule,
+    RouterLink,
   ],
   templateUrl: './job-dialog.html',
   styleUrl: './job-dialog.scss',
@@ -71,7 +73,7 @@ export class JobDialog {
   apply() {
     if (this.coverLetter() !== '') {
       this.copy(this.coverLetter());
-      window.open(this.job.url, '_blank', 'noopener');
     }
+    window.open(this.job.url, '_blank', 'noopener');
   }
 }

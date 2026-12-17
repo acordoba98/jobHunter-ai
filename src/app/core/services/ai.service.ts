@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { defer, map, Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { ClaudeMessage, ClaudeResponse, Job, UserProfile } from '../models/job.model';
 
 @Injectable({ providedIn: 'root' })
@@ -43,9 +43,9 @@ export class AiService {
   }
 
   private callApi(messages: ClaudeMessage[], system?: string): Observable<string> {
-    return defer(() => {
-      return this.http.post<ClaudeResponse>(this.API_URL, { messages, system });
-    }).pipe(map((res) => res.content[0]?.text ?? ''));
+    return this.http
+      .post<ClaudeResponse>(this.API_URL, { messages, system })
+      .pipe(map((res) => res.content[0]?.text ?? ''));
   }
 
   private profileToText(p: UserProfile): string {
