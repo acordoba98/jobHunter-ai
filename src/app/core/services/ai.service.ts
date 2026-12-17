@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
-import { catchError, defer, finalize, map, Observable, of } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { defer, map, Observable } from 'rxjs';
 import { ClaudeMessage, ClaudeResponse, Job, UserProfile } from '../models/job.model';
 
 @Injectable({ providedIn: 'root' })
@@ -8,13 +8,7 @@ export class AiService {
   private http = inject(HttpClient);
   private readonly API_URL = 'http://localhost:3000/api/chat';
 
-  private _isGenerating = signal(false);
-  private _error = signal<string | null>(null);
-
-  readonly isGenerating = this._isGenerating.asReadonly();
-  readonly error = this._error.asReadonly();
-
-  generateCV(profile: UserProfile, job: Job): Observable<string | null> {
+  generateCV(profile: UserProfile, job: Job): Observable<string> {
     const system =
       'Eres un experto en selección de personal del sector tecnológico en España. ' +
       'Adaptas CVs a ofertas concretas. ' +
@@ -32,7 +26,7 @@ export class AiService {
     return this.callApi([{ role: 'user', content: prompt }], system);
   }
 
-  generateCoverLetter(profile: UserProfile, job: Job): Observable<string | null> {
+  generateCoverLetter(profile: UserProfile, job: Job): Observable<string> {
     const system =
       'Eres un experto en selección de personal del sector tecnológico en España. ' +
       'Escribes cartas de presentación personales, directas y sin frases hechas. ' +
@@ -48,19 +42,10 @@ export class AiService {
     return this.callApi([{ role: 'user', content: prompt }], system);
   }
 
-  private callApi(messages: ClaudeMessage[], system?: string): Observable<string | null> {
+  private callApi(messages: ClaudeMessage[], system?: string): Observable<string> {
     return defer(() => {
-      this._isGenerating.set(true);
-      this._error.set(null);
       return this.http.post<ClaudeResponse>(this.API_URL, { messages, system });
-    }).pipe(
-      map((res) => res.content[0]?.text ?? ''),
-      catchError(() => {
-        this._error.set('No se pudo generar el documento. Inténtalo de nuevo.');
-        return of(null);
-      }),
-      finalize(() => this._isGenerating.set(false)),
-    );
+    }).pipe(map((res) => res.content[0]?.text ?? ''));
   }
 
   private profileToText(p: UserProfile): string {
