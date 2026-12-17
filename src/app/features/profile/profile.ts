@@ -39,8 +39,7 @@ export class Profile {
 
   save() {
     if (this.form.valid) {
-      this.profileService.profile.set(this.form.value as UserProfile);
-      localStorage.setItem('jh-profile', JSON.stringify(this.form.value));
+      this.profileService.save(this.form.value as UserProfile);
       this.saved.set(true);
       setTimeout(() => {
         this.saved.set(false);
