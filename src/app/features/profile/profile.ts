@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ProfileService } from '../../core/services/profile.service';
-import { UserProfile } from '../../core/models/job.model';
 import { TextFieldModule } from '@angular/cdk/text-field';
 
 @Component({
