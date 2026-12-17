@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { defer, map, Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { ClaudeMessage, ClaudeResponse, Job, UserProfile } from '../models/job.model';
 
 @Injectable({ providedIn: 'root' })
