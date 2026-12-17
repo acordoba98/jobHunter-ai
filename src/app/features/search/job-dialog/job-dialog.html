@@ -61,5 +61,7 @@
       Completa tu perfil
     </button>
   }
-  <button matButton="filled" [mat-dialog-close]="true" cdkFocusInitial>Aplicar</button>
+  <button matButton="filled" (click)="apply()" [mat-dialog-close]="true" cdkFocusInitial>
+    Aplicar
+  </button>
 </mat-dialog-actions>

@@ -67,12 +67,9 @@ export class Search implements OnInit {
   }
 
   openDialog(job: Job) {
-    const dialogRef = this.dialog.open(JobDialog, {
+    this.dialog.open(JobDialog, {
       data: job,
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      console.log(`Dialog result: ${result}`);
+      width: '700px',
     });
   }
 }

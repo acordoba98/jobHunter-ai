@@ -67,4 +67,11 @@ export class JobDialog {
       this.error.set('No se pudo copiar. Inténtalo de nuevo.');
     }
   }
+
+  apply() {
+    if (this.coverLetter() !== '') {
+      this.copy(this.coverLetter());
+      window.open(this.job.url, '_blank', 'noopener');
+    }
+  }
 }
